@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas B1 - Vocabulary & Habits Lab</title>
+<style>
+:root {
+  --bg:#f4f6f2; --card:#fff; --ink:#1d3029;
+  --muted:#61736b; --green:#17634a; --gold:#d5a744;
+  --line:#dce5dd; --soft:#eaf2eb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.5 Arial,sans-serif}
+header{background:linear-gradient(120deg,#123f32,#23634b);
+color:white;padding:28px 20px}
+.hero,main{max-width:1000px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;
+font-size:.75rem;color:#d9e8d9;font-weight:bold}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:8px 0}
+.hero p{max-width:700px;color:#e3eee6}
+main{padding:22px 16px 45px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:white;color:var(--ink);
+border-radius:999px;padding:10px 15px;font-weight:bold;cursor:pointer}
+.tab.active,button.primary{background:var(--green);
+border-color:var(--green);color:white}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);
+border-radius:17px;padding:21px;margin-bottom:15px;
+box-shadow:0 10px 28px #1b372a0d}
+h2{font-size:1.4rem;margin:0 0 5px}
+h3{margin:0 0 7px}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.row{display:flex;gap:10px;align-items:center;
+flex-wrap:wrap;justify-content:space-between}
+button{border:0;border-radius:10px;padding:11px 15px;
+background:var(--green);color:white;font-weight:bold;
+cursor:pointer;font-size:.95rem}
+button.secondary{background:var(--soft);color:var(--green);
+border:1px solid #d5e5d8}
+button:disabled{opacity:.45;cursor:not-allowed}
+input:not([type=checkbox]),textarea{
+width:100%;border:1px solid #cbd8cf;border-radius:10px;
+padding:12px;font:inherit;color:var(--ink);background:white}
+textarea{min-height:100px;resize:vertical}
+label{display:block;font-weight:650;margin:10px 0 5px}
+.pill{display:inline-block;background:var(--soft);color:var(--green);
+padding:4px 9px;border-radius:99px;font-size:.8rem;font-weight:bold}
+.progress{height:8px;background:#e6ece7;border-radius:20px;
+overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:var(--gold)}
+.flash{min-height:205px;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;
+background:linear-gradient(145deg,#f8fbf7,#eaf2eb);
+border:1px solid var(--line);border-radius:15px;padding:23px}
+.word{font-size:clamp(1.7rem,4vw,2.3rem);
+font-weight:800;color:var(--green);margin:8px 0}
+.definition{max-width:620px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}
+.card{padding:16px}}
+.options{display:grid;grid-template-columns:1fr 1fr;
+gap:9px;margin-top:14px}
+.option{background:white;color:var(--ink);
+border:1px solid var(--line);text-align:left;min-height:54px}
+.option.correct{border:2px solid #238254;background:#eef8f0}
+.option.wrong{border:2px solid #b94a4a;background:#fff0f0}
+.question{font-size:1.12rem;font-weight:bold;margin:15px 0}
+.feedback{min-height:25px;font-weight:bold;margin-top:10px}
+.result{padding:12px;border-radius:10px;background:var(--soft);margin-top:12px}
+.taglist{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+.tag{background:#f3f5f2;border:1px solid var(--line);
+border-radius:8px;padding:5px 8px;font-size:.86rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="hero">
+<div class="eyebrow">English vocabulary · B1</div>
+<h1>Christmas<br>Vocabulary & Habits Lab</h1>
+<p>Learn useful Christmas words and phrases, talk about traditions
+and practise speaking about the festive season.</p>
+</div>
+</header>
+
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="learn">1. Vocabulary</button>
+<button class="tab" data-tab="quiz">2. Quick quiz</button>
+<button class="tab" data-tab="phrases">3. Useful phrases</button>
+<button class="tab" data-tab="habits">4. Christmas habits</button>
+<button class="tab" data-tab="challenge">5. Speaking</button>
+</nav>
+
+<!-- VOCABULARY -->
+<section id="learn" class="panel active">
+<div class="card">
+<div class="row">
+<div>
+<h2>Vocabulary flashcards</h2>
+<p class="muted">Read the word, check its meaning and example,
+then make your own sentence.</p>
+</div>
+<span class="pill" id="flashCount">1 / 16</span>
+</div>
+<div class="progress"><span id="flashProgress"></span></div>
+
+<div class="flash">
+<span class="pill" id="flashCategory"></span>
+<div class="word" id="flashWord"></div>
+<div class="definition" id="flashDefinition"></div>
+<div class="muted small" id="flashExample" style="margin-top:12px"></div>
+</div>
+
+<div class="row" style="justify-content:center;margin-top:14px">
+<button class="secondary" id="prevCard">← Previous</button>
+<button class="secondary" id="flipCard">Hide / show meaning</button>
+<button id="nextCard">Next →</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Make it personal</h3>
+<p class="muted">Write one sentence using the word on the card.</p>
+<input id="ownSentence" placeholder="At Christmas, my family usually…">
+<div class="row" style="margin-top:10px">
+<button class="secondary" id="saveSentence">Check my sentence</button>
+<span class="muted small" id="sentenceStatus"></span>
+</div>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="panel">
+<div class="card">
+<div class="row">
+<div>
+<h2>Quick quiz</h2>
+<p class="muted">Choose the best answer.</p>
+</div>
+<span class="pill" id="quizCount">Question 1 / 10</span>
+</div>
+<div class="progress"><span id="quizProgress"></span></div>
+<div class="question" id="quizQuestion"></div>
+<div class="options" id="quizOptions"></div>
+<div class="feedback" id="quizFeedback"></div>
+<div class="row" style="margin-top:12px">
+<button id="nextQuestion" disabled>Next question</button>
+<button class="secondary" id="restartQuiz">Start again</button>
+<span class="muted" id="quizScore">Score: 0</span>
+</div>
+</div>
+</section>
+
+<!-- PHRASES -->
+<section id="phrases" class="panel">
+<div class="card">
+<h2>Useful Christmas phrases</h2>
+<p class="muted">Learn phrases that help you talk naturally about Christmas.</p>
+<div id="phraseList" class="grid"></div>
+</div>
+
+<div class="card">
+<h3>Complete the sentence</h3>
+<p class="question">“We don't want to spend too much money,
+so we need to __________.”</p>
+<input id="phraseAnswer" placeholder="Type the missing phrase">
+<div class="row" style="margin-top:10px">
+<button id="checkPhrase">Check</button>
+<span class="muted small" id="phraseFeedback"></span>
+</div>
+</div>
+</section>
+
+<!-- HABITS -->
+<section id="habits" class="panel">
+<div class="card">
+<h2>Christmas habits and traditions</h2>
+<p class="muted">Choose a topic. Read the questions and discuss them with a partner.</p>
+<div class="grid" id="habitCards"></div>
+</div>
+
+<div class="card">
+<h3>Mini debate</h3>
+<p class="question">“Christmas is too commercial.
+People spend too much money.”</p>
+<p>Do you agree or disagree? Write one reason for each side.</p>
+<div class="grid">
+<div>
+<label for="forArgs">I agree because…</label>
+<textarea id="forArgs" placeholder="One reason is…"></textarea>
+</div>
+<div>
+<label for="againstArgs">I disagree because…</label>
+<textarea id="againstArgs" placeholder="On the other hand…"></textarea>
+</div>
+</div>
+<button class="secondary" id="showDebateTips" style="margin-top:12px">Show ideas</button>
+<div id="debateTips" class="result" hidden>
+Think about presents, advertising, family time, food, decorations,
+helping other people and simple celebrations.
+</div>
+</div>
+</section>
+
+<!-- SPEAKING -->
+<section id="challenge" class="panel">
+<div class="card">
+<h2>Speaking challenge</h2>
+<p class="muted">Choose a topic and speak for about one minute.
+Give reasons and examples.</p>
+<button id="newPrompt">Give me a new topic</button>
+<div class="result" id="speakingPrompt" style="font-size:1.12rem;font-weight:bold">
+Describe your favourite Christmas tradition. Why is it special to you?
+</div>
+<div class="taglist">
+<span class="tag">In my opinion…</span>
+<span class="tag">For example…</span>
+<span class="tag">I enjoy… because…</span>
+<span class="tag">However…</span>
+<span class="tag">I would prefer…</span>
+</div>
+<label for="speakingNotes">Plan your ideas</label>
+<textarea id="speakingNotes" placeholder="My main idea · reason · example · conclusion"></textarea>
+</div>
+
+<div class="card">
+<h3>How did you do?</h3>
+<p class="muted">Tick the things you did while speaking.</p>
+<div id="checks"></div>
+<div class="result" id="selfResult">Tick your speaking goals.</div>
+</div>
+</section>
+
+<footer>Christmas Vocabulary & Habits Lab · B1 English practice</footer>
+</main>
+
+<script>
+const vocab=[
+["Christmas Eve","Traditions","the evening or day before Christmas Day",
+"In my family, we have a special dinner on Christmas Eve."],
+["Christmas Day","Traditions","25 December, when many people celebrate Christmas",
+"We usually open our presents on Christmas Day."],
+["to decorate","Preparations","to make a place look more beautiful for a special event",
+"We decorate the Christmas tree together."],
+["Christmas lights","Decorations","small electric lights used to decorate homes and streets",
+"The Christmas lights make the town look beautiful."],
+["a present","Gift-giving","something you give to another person",
+"I bought a present for my younger brother."],
+["to wrap a present","Gift-giving","to cover a present with special paper",
+"I need to wrap all the presents tonight."],
+["a family gathering","Family","a meeting or party with members of your family",
+"We have a family gathering at my grandparents' house."],
+["to invite someone over","Family","to ask someone to come to your home",
+"We are going to invite our neighbours over for dinner."],
+["to look forward to","Feelings","to feel happy because something nice is going to happen",
+"I'm looking forward to the Christmas holidays."],
+["to spend time together","Family","to be with other people and do things with them",
+"Christmas is a good time to spend time together."],
+["to help out","Habits","to help with a job or activity",
+"Everyone helps out with preparing the Christmas dinner."],
+["to make a wish","Traditions","to think of something you would like to happen",
+"Some people make a wish when they see the first star."],
+["homemade","Food and gifts","made at home, not bought in a shop",
+"We often give homemade biscuits to our friends."],
+["a Christmas market","Places","an outdoor market with seasonal food, gifts and decorations",
+"We visited the Christmas market in the town centre."],
+["to donate to charity","Helping others","to give money or things to an organisation that helps people",
+"Our class decided to donate to charity."],
+["to be in a hurry","Preparations","to do something quickly because you do not have much time",
+"People are often in a hurry before Christmas."]
+];
+
+let fi=0,showMeaning=true;
+const $=id=>document.getElementById(id);
+
+function renderFlash(){
+let v=vocab[fi];
+$("flashWord").textContent=v[0];
+$("flashCategory").textContent=v[1];
+$("flashDefinition").textContent=showMeaning?v[2]:"Can you remember what this expression means?";
+$("flashExample").textContent=showMeaning?"Example: "+v[3]:"";
+$("flashCount").textContent=`${fi+1} / ${vocab.length}`;
+$("flashProgress").style.width=((fi+1)/vocab.length*100)+"%";
+}
+
+$("prevCard").onclick=()=>{
+fi=(fi-1+vocab.length)%vocab.length;showMeaning=true;renderFlash();
+};
+$("nextCard").onclick=()=>{
+fi=(fi+1)%vocab.length;showMeaning=true;renderFlash();
+};
+$("flipCard").onclick=()=>{showMeaning=!showMeaning;renderFlash()};
+renderFlash();
+
+$("saveSentence").onclick=()=>{
+$("sentenceStatus").textContent=$("ownSentence").value.trim()
+?"Good start! Check your grammar and try to use the word correctly."
+:"Write a sentence first.";
+};
+
+const questions=[
+["When is Christmas Eve?",["24 December","25 December","31 December","1 January"],0,
+"Christmas Eve is 24 December."],
+["What does “to wrap a present” mean?",["To open a present","To cover a present with paper","To buy a present","To give a present away"],1,
+"You wrap a present before you give it."],
+["If you “look forward to” something, you…",["are worried about it","are happy because it is coming","want to forget it","do not like it"],1,
+"We look forward to something we are excited about."],
+["Which word means “made at home”?",["homemade","expensive","crowded","traditional"],0,
+"Homemade food or gifts are made at home."],
+["Choose the correct phrase: “We usually ___ time together at Christmas.”",["spend","make","do","take"],0,
+"The correct expression is “spend time together”."],
+["What is a Christmas market?",["A place to watch films","A seasonal market with gifts and food","A family dinner","A Christmas song"],1,
+"Christmas markets often sell decorations, food and presents."],
+["If you “help out”, you…",["ask for a present","help with a task","go shopping","take a holiday"],1,
+"To help out means to help with something."],
+["What does “donate to charity” mean?",["Give money or things to help others","Buy something expensive","Invite friends to dinner","Decorate a house"],0,
+"People donate to charity to support others."],
+["Choose the correct phrase: “I'm ___ the school holidays.”",["looking forward to","looking after","looking for","looking at"],0,
+"“Look forward to” is followed by a noun or -ing form."],
+["What does “in a hurry” mean?",["very relaxed","very busy and needing to do something quickly","very happy","very tired"],1,
+"If you are in a hurry, you need to do something quickly."]
+];
+
+let qi=0,score=0,answered=false;
+
+function renderQuiz(){
+let q=questions[qi];
+$("quizQuestion").textContent=q[0];
+$("quizCount").textContent=`Question ${qi+1} / ${questions.length}`;
+$("quizProgress").style.width=((qi+1)/questions.length*100)+"%";
+$("quizFeedback").textContent="";
+$("nextQuestion").disabled=true;
+$("nextQuestion").textContent="Next question";
+answered=false;
+$("quizOptions").innerHTML="";
+q[1].forEach((a,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.textContent=a;
+b.onclick=()=>answer(i,b);
+$("quizOptions").appendChild(b);
+});
+$("quizScore").textContent=`Score: ${score}`;
+}
+
+function answer(i,b){
+if(answered)return;
+answered=true;
+let q=questions[qi];
+[...$("quizOptions").children].forEach((x,j)=>{
+x.disabled=true;
+if(j===q[2])x.classList.add("correct");
+});
+if(i===q[2]){
+score++;
+$("quizFeedback").textContent="Correct! "+q[3];
+}else{
+b.classList.add("wrong");
+$("quizFeedback").textContent="Not quite. "+q[3];
+}
+$("quizScore").textContent=`Score: ${score}`;
+$("nextQuestion").disabled=false;
+$("nextQuestion").textContent=qi===questions.length-1?"See results":"Next question";
+}
+
+$("nextQuestion").onclick=()=>{
+if(qi<questions.length-1){
+qi++;renderQuiz();
+}else{
+$("quizQuestion").textContent=`You scored ${score} out of ${questions.length}.`;
+$("quizOptions").innerHTML="";
+$("quizFeedback").textContent=score>=8
+?"Very good! Keep using these words."
+:"Good effort! Review the flashcards and try again.";
+$("nextQuestion").disabled=true;
+$("nextQuestion").textContent="Finished";
+}
+};
+
+$("restartQuiz").onclick=()=>{qi=0;score=0;renderQuiz()};
+renderQuiz();
+
+const phrases=[
+["Merry Christmas!","A friendly greeting for Christmas."],
+["Happy holidays!","A greeting for the holiday season."],
+["What are your plans for Christmas?","A question about someone's plans."],
+["I'm spending Christmas with my family.","Say who you will be with."],
+["Would you like to come over?","A friendly invitation to your home."],
+["Can I give you a hand?","An offer to help someone."],
+["It's the most wonderful time of the year.","A phrase to say you really enjoy this season."],
+["I'm really looking forward to it.","Say that you are excited about something in the future."]
+];
+
+$("phraseList").innerHTML=phrases.map(p=>`
+<div class="card" style="box-shadow:none;margin:0;padding:14px">
+<strong>${p[0]}</strong>
+<div class="muted small" style="margin-top:5px">${p[1]}</div>
+</div>`).join("");
+
+$("checkPhrase").onclick=()=>{
+let a=$("phraseAnswer").value.toLowerCase();
+$("phraseFeedback").textContent=
+a.includes("stick to a budget")||a.includes("spend less")||a.includes("save money")
+?"Correct! These are natural ways to complete the sentence."
+:"Try: “stick to a budget”, “spend less” or “save money”.";
+};
+
+const habits=[
+["Presents","What presents do people usually give? Do you prefer useful or funny presents? Is it important to spend a lot of money?","a present · wrap a present · homemade"],
+["Christmas food","What do you usually eat? Who prepares the food? Do you help in the kitchen?","Christmas dinner · help out · family recipe"],
+["Decorations","When do you decorate your home? Do you prefer a real or an artificial tree?","to decorate · Christmas lights · Christmas tree"],
+["Family time","Who do you spend Christmas with? What do you enjoy doing together?","family gathering · invite someone over · spend time together"],
+["Helping others","How can people help others at Christmas? Do you know any local charity projects?","donate to charity · volunteer · help out"],
+["Christmas traditions","Which traditions are important in your family? Would you like to start a new tradition?","Christmas Eve · make a wish · look forward to"]
+];
+
+$("habitCards").innerHTML=habits.map(h=>`
+<div class="card" style="box-shadow:none;margin:0">
+<h3>${h[0]}</h3><p>${h[1]}</p>
+<div class="taglist">${h[2].split(" · ").map(x=>`<span class="tag">${x}</span>`).join("")}</div>
+<button class="secondary" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">
+More speaking help</button>
+<p class="result" hidden>Try to give an answer, a reason and a personal example.
+Ask your partner the same questions.</p>
+</div>`).join("");
+
+$("showDebateTips").onclick=()=>{
+$("debateTips").hidden=!$("debateTips").hidden;
+};
+
+const prompts=[
+"Describe your favourite Christmas tradition. Why is it special to you?",
+"What do you usually do on Christmas Eve?",
+"Would you prefer a Christmas holiday at home or abroad? Why?",
+"What is the best present you have ever received?",
+"How can people make Christmas less stressful?",
+"What can families do to help people who are alone at Christmas?",
+"Describe your ideal Christmas Day.",
+"Do you think Christmas is more about presents or spending time together? Explain."
+];
+
+$("newPrompt").onclick=()=>{
+let choices=prompts.filter(p=>p!==$("speakingPrompt").textContent);
+$("speakingPrompt").textContent=choices[Math.floor(Math.random()*choices.length)];
+};
+
+const criteria=[
+"I spoke for about one minute.",
+"I gave reasons for my opinions.",
+"I included a personal example.",
+"I used at least three new words or phrases.",
+"I used linking words such as because, but, however or also."
+];
+
+$("checks").innerHTML=criteria.map(c=>`
+<label style="font-weight:500">
+<input type="checkbox" class="criterion" style="width:auto;margin-right:8px"> ${c}
+</label>`).join("");
+
+document.querySelectorAll(".criterion").forEach(x=>{
+x.onchange=()=>{
+let n=[...document.querySelectorAll(".criterion")].filter(c=>c.checked).length;
+$("selfResult").textContent=`You ticked ${n} out of ${criteria.length} speaking goals. ${
+n===5?"Excellent work!":"Choose one goal to improve next time."}`;
+};
+});
+
+document.querySelectorAll(".tab").forEach(t=>{
+t.onclick=()=>{
+document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+t.classList.add("active");
+$(t.dataset.tab).classList.add("active");
+};
+});
+</script>
+</body>
+</html>
